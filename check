@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -u
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+fail=0
+python3 -B -m unittest discover -s tests -t . || fail=1
+run() { python3 -B -m env_file_compat_check "$@" >/dev/null 2>&1; }
+run samples/portable.env || { echo "expected exit 0 for portable.env"; fail=1; }
+run samples/trouble.env; [ $? -eq 1 ] || { echo "expected exit 1 for trouble.env"; fail=1; }
+if [ $fail -eq 0 ]; then echo "check: ok"; else echo "check: FAILED"; fi
+exit $fail
