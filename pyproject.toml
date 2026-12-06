@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "env-file-compat-check"
+version = "0.1.0"
+description = "Compare how Docker, Compose, Node, python-dotenv, and POSIX sh read one .env file."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+keywords = ["dotenv", "docker", "compose", "node", "posix", "env-file", "lint", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+env-file-compat-check = "env_file_compat_check.cli:main_cli"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/env-file-compat-check"
+Repository = "https://github.com/bde-labs/env-file-compat-check"
+Issues = "https://github.com/bde-labs/env-file-compat-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["env_file_compat_check*"]
